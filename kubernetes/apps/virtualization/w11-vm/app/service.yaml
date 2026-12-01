@@ -8,6 +8,7 @@ metadata:
   annotations:
     lbipam.cilium.io/ips: 10.1.10.36
 spec:
+  externalTrafficPolicy: Local
   ipFamilyPolicy: PreferDualStack
   ports:
     - name: rdp

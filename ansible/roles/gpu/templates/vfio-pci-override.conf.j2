@@ -1,0 +1,4 @@
+{% for drv in gpu_host_drivers %}
+softdep {{ drv }} pre: vfio-pci
+{% endfor %}
+options vfio-pci ids={{ gpu_vfio_ids | join(',') }}

@@ -3,6 +3,6 @@
   hosts: k8s_nodes
   become: true
   roles:
-    - networking
-    - storage
-    - gpu
+    - { role: networking, tags: networking }
+    - { role: storage, tags: storage }
+    - { role: gpu, tags: gpu }

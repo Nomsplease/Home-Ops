@@ -6,6 +6,11 @@ gpu_vfio_ids:
   - "10de:1c30"
   - "10de:10f1"
 
+# Host drivers that would otherwise claim those PCI IDs before vfio-pci does.
+gpu_host_drivers:
+  - nouveau
+  - snd_hda_intel
+
 bond_members:
   - mac: "00:1B:21:97:5F:B0"
     uuid: "b2cc8a8e-9715-491b-bceb-968d6de72053"

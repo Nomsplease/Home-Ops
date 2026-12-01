@@ -12,7 +12,46 @@
   changed_when: true
   when: gpu_vfio_ids is defined and ('vfio-pci.ids=' + gpu_vfio_ids | join(',')) not in current_kargs.stdout
 
-- name: Reboot to apply the new vfio-pci kernel argument
+# Needs IOMMU too; vfio-pci.ids alone won't make virt-handler see the device.
+- name: Detect CPU vendor for the IOMMU kernel argument
+  ansible.builtin.command: grep -m1 -o 'AuthenticAMD\|GenuineIntel' /proc/cpuinfo
+  register: cpu_vendor
+  changed_when: false
+  when: gpu_vfio_ids is defined
+
+# Only Intel needs intel_iommu=on; AMD-Vi auto-enables once BIOS exposes it.
+- name: Enable IOMMU kernel arguments so vfio-pci can actually claim the GPU
+  ansible.builtin.command: >-
+    rpm-ostree kargs
+    {{ '--append=intel_iommu=on' if cpu_vendor.stdout == 'GenuineIntel' else '' }}
+    --append=iommu=pt
+  register: iommu_kargs
+  changed_when: true
+  when: >-
+    gpu_vfio_ids is defined and
+    ((cpu_vendor.stdout == 'GenuineIntel' and 'intel_iommu=on' not in current_kargs.stdout)
+     or 'iommu=pt' not in current_kargs.stdout)
+
+# vfio-pci must be forced to load first, or nouveau/snd_hda_intel claim it.
+- name: Force vfio-pci to load ahead of the GPU's native host drivers
+  ansible.builtin.template:
+    src: vfio-pci-override.conf.j2
+    dest: /etc/modprobe.d/vfio-pci-override.conf
+    mode: "0644"
+  register: vfio_modprobe_conf
+  when: gpu_vfio_ids is defined
+
+- name: Ensure vfio-pci is loaded at boot
+  ansible.builtin.copy:
+    content: "vfio-pci\n"
+    dest: /etc/modules-load.d/vfio-pci.conf
+    mode: "0644"
+  register: vfio_modules_load
+  when: gpu_vfio_ids is defined
+
+- name: Reboot to apply the new kernel arguments and module config
   ansible.builtin.reboot:
     reboot_timeout: 180
-  when: gpu_kargs is changed
+  when: >-
+    gpu_kargs is changed or iommu_kargs is changed or
+    vfio_modprobe_conf is changed or vfio_modules_load is changed

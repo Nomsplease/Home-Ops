@@ -14,3 +14,4 @@ resources:
   - ./images/ks.yaml
   - ./kubevirt/ks.yaml
   - ./sendspin-bt-bridge/ks.yaml
+  - ./w11-vm/ks.yaml

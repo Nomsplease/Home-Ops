@@ -1,0 +1,19 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    kubevirt.io/vm: w11-vm
+  name: w11-vm
+  annotations:
+    lbipam.cilium.io/ips: 10.1.10.36
+spec:
+  ipFamilyPolicy: PreferDualStack
+  ports:
+    - name: rdp
+      port: 3389
+      protocol: TCP
+      targetPort: 3389
+  selector:
+    kubevirt.io/vm: w11-vm
+  type: LoadBalancer

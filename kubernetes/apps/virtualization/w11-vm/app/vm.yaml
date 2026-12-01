@@ -1,0 +1,83 @@
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: w11-vm
+spec:
+  runStrategy: RerunOnFailure
+  template:
+    metadata:
+      labels:
+        kubevirt.io/vm: w11-vm
+    spec:
+      evictionStrategy: None
+      dnsPolicy: None
+      dnsConfig:
+        nameservers:
+          - "10.1.10.1"
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values:
+                      - k8s-3
+      domain:
+        clock:
+          utc: {}
+        cpu:
+          cores: 4
+        resources:
+          requests:
+            memory: 8G
+        firmware:
+          bootloader:
+            efi:
+              secureBoot: false
+        features:
+          acpi: {}
+          smm:
+            enabled: false
+        devices:
+          tpm:
+            persistent: true
+          hostDevices:
+            - name: p2000
+              deviceName: nvidia.com/p2000
+            - name: p2000-audio
+              deviceName: nvidia.com/p2000-audio
+          inputs:
+            - type: tablet
+              bus: usb
+              name: tablet
+          disks:
+            - name: installer
+              bootOrder: 1
+              cdrom:
+                bus: sata
+            - name: w11-vm
+              bootOrder: 2
+              disk:
+                bus: virtio
+            - name: virtio-drivers
+              cdrom:
+                bus: sata
+          interfaces:
+            - name: default
+              masquerade: {}
+              macAddress: "02:00:00:00:00:02"
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: installer
+          persistentVolumeClaim:
+            claimName: windows-11-25h2
+        - name: w11-vm
+          persistentVolumeClaim:
+            claimName: w11-vm
+        - name: virtio-drivers
+          persistentVolumeClaim:
+            claimName: virtio-drivers

@@ -181,6 +181,21 @@
       }
     },
     {
+      // cdi-operator ships as a single vendored manifest bundle (CRD + its own
+      // RBAC + Deployment) rather than a Helm chart — kubernetes/apps/virtualization/cdi/app/manifests.yaml
+      // is a cleaned copy of the official release asset. Regenerate it on every
+      // image bump so the RBAC/env vars never drift from the pinned image tag
+      // again (see Scripts/Renovate/regen-cdi-manifests.sh for the incident this fixes).
+      "description": "Regenerate vendored CDI operator manifest on image bump",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["quay.io/kubevirt/cdi-operator"],
+      "postUpgradeTasks": {
+        "commands": ["./Scripts/Renovate/regen-cdi-manifests.sh {{{newVersion}}}"],
+        "fileFilters": ["kubernetes/apps/virtualization/cdi/app/manifests.yaml"],
+        "executionMode": "update"
+      }
+    },
+    {
       "description": "Spegel Group",
       "groupName": "Spegel",
       "matchDatasources": ["docker"],

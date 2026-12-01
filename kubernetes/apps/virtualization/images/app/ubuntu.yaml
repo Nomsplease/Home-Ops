@@ -13,7 +13,7 @@ spec:
     resources:
       requests:
         storage: 10Gi
-    storageClassName: ceph-filesystem
+    storageClassName: miroir-app-cache
 ---
 apiVersion: cdi.kubevirt.io/v1beta1
 kind: DataVolume
@@ -29,4 +29,4 @@ spec:
     resources:
       requests:
         storage: 3Gi
-    storageClassName: ceph-filesystem
+    storageClassName: miroir-app-cache

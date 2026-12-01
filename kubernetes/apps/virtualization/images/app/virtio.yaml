@@ -9,8 +9,8 @@ spec:
       url: "docker://quay.io/kubevirt/virtio-container-disk:v1.8.3"
   storage:
     accessModes:
-      - ReadWriteMany
+      - ReadWriteOnce
     resources:
       requests:
         storage: 1Gi
-    storageClassName: ceph-filesystem
+    storageClassName: miroir-app-cache

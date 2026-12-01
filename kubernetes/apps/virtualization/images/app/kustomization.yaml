@@ -6,3 +6,4 @@ resources:
   - ./systemrescue.yaml
   - ./ubuntu.yaml
   - ./virtio.yaml
+  - ./windows.yaml

@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-GitOps-managed Kubernetes homelab. Talos Linux (8-node cluster, IPs 10.1.20.11–.18) with Flux CD for GitOps, Cilium as CNI, Envoy Gateway (Gateway API) for ingress, Rook-Ceph for storage, and app groups spanning media, home automation, game servers (Agones + Gameplane), LLM tooling, and observability.
+GitOps-managed Kubernetes homelab. Fedora CoreOS (3-node cluster, k8s-1/2/3, IPs 10.1.10.6–.8) with kubeadm, Flux CD for GitOps, Cilium as CNI, Envoy Gateway (Gateway API) for ingress, Rook-Ceph for storage, and app groups spanning media, home automation, game servers (Agones + Gameplane), LLM tooling, and observability.
 
-**Stack:** Talos Linux → Kubernetes → Flux CD → Helm/Kustomize
+**Stack:** Fedora CoreOS (kubeadm) → Kubernetes → Flux CD → Helm/Kustomize
 
 **Hosting:** primary repo is self-hosted Forgejo (`git.noms.tv/Homelab/Home-Ops`), mirrored to GitHub. Use the `tea` CLI for Forgejo operations, not `gh`.
 
@@ -20,7 +20,7 @@ All commands use `just` (task runner) — run `just -l` to list available recipe
 just bootstrap cluster        # Full end-to-end bootstrap (base manifests + CRDs -> core apps via helmfile)
 ```
 
-Internally this chains: waiting for nodes to register, applying `bootstrap/kustomize/apps` (namespaces, External Secrets) + CRDs from `bootstrap/helmfile/crds.yaml`, then `helmfile sync` on `bootstrap/helmfile/apps.yaml` for the core apps Flux itself depends on (CNI, etc.) before Flux takes over. Talos node provisioning/config management is not handled from this repo.
+Internally this chains: waiting for nodes to register, applying `bootstrap/kustomize/apps` (namespaces, External Secrets) + CRDs from `bootstrap/helmfile/crds.yaml`, then `helmfile sync` on `bootstrap/helmfile/apps.yaml` for the core apps Flux itself depends on (CNI, etc.) before Flux takes over. OS provisioning (Fedora CoreOS install + kubeadm join) is handled by the separate `fcos/` + `ansible/` flow, not this repo's bootstrap.
 
 ### Kubernetes Operations (`just kube ...`)
 

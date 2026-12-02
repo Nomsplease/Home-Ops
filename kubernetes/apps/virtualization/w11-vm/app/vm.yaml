@@ -43,41 +43,42 @@ spec:
         devices:
           tpm:
             persistent: true
-          hostDevices:
-            - name: p2000
-              deviceName: nvidia.com/p2000
-            - name: p2000-audio
-              deviceName: nvidia.com/p2000-audio
+          # hostDevices:
+          #   - name: p2000
+          #     deviceName: nvidia.com/p2000
+          #   - name: p2000-audio
+          #     deviceName: nvidia.com/p2000-audio
           inputs:
             - type: tablet
               bus: usb
               name: tablet
           disks:
-            - name: installer
-              bootOrder: 1
-              cdrom:
-                bus: sata
+            # - name: installer
+            #   bootOrder: 1
+            #   cdrom:
+            #     bus: sata
             - name: w11-vm
-              bootOrder: 2
+              bootOrder: 1
               disk:
                 bus: virtio
-            - name: virtio-drivers
-              cdrom:
-                bus: sata
+            # - name: virtio-drivers
+            #   cdrom:
+            #     bus: sata
           interfaces:
-            - name: default
-              masquerade: {}
-              macAddress: "02:00:00:00:00:02"
+            - name: lan
+              bridge: {}
+              macAddress: "3e:59:e4:f7:4b:11"
       networks:
-        - name: default
-          pod: {}
+        - name: lan
+          multus:
+            networkName: kube-system/vm-bridge
       volumes:
-        - name: installer
-          persistentVolumeClaim:
-            claimName: windows-11-25h2
+        # - name: installer
+        #   persistentVolumeClaim:
+        #     claimName: windows-11-25h2
         - name: w11-vm
           persistentVolumeClaim:
             claimName: w11-vm
-        - name: virtio-drivers
-          persistentVolumeClaim:
-            claimName: virtio-drivers
+        # - name: virtio-drivers
+        #   persistentVolumeClaim:
+        #     claimName: virtio-drivers

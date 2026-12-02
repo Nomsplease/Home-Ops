@@ -5,4 +5,5 @@ kind: Kustomization
 resources:
   - iot.yaml
   - internal.yaml
+  - vm-bridge.yaml
   - vpn.yaml

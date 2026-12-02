@@ -29,7 +29,9 @@ spec:
       exclusive: false
     dashboards:
       enabled: true
-    devices: bond+
+    devices: "bond+,br+"
+    extraConfig:
+      direct-routing-device: br0
     enableIPv4BIGTCP: true
     endpointRoutes:
       enabled: true

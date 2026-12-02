@@ -3,6 +3,22 @@
   ansible.builtin.hostname:
     name: "{{ inventory_hostname }}"
 
+- name: Configure the br0 bridge interface
+  community.general.nmcli:
+    type: bridge
+    conn_name: br0
+    ifname: br0
+    stp: false
+    method4: auto
+    method6: auto
+    route_metric4: 300
+    route_metric6: 300
+    state: present
+  register: br0_result
+
+# bond0 is a bridge port, not an IP-holding interface - br0 holds the
+# node's real address so bond0.30/.66 (untouched, still on bond0) don't
+# win the default route by accident.
 - name: Configure the bond0 interface
   community.general.nmcli:
     type: bond
@@ -12,10 +28,22 @@
     mac: "{{ bond_members[-1].mac }}"
     miimon: 1000
     mtu: 9000
-    method4: auto
-    method6: auto
+    master: br0
+    slave_type: bridge
+    method4: disabled
+    method6: disabled
     state: present
   register: bond0_result
+
+# state:present only updates the saved profile; cycle to apply live.
+- name: Reactivate br0 and bond0 to apply the bridge migration
+  community.general.nmcli:
+    conn_name: "{{ item }}"
+    state: up
+  loop:
+    - br0
+    - bond0
+  when: br0_result is changed or bond0_result is changed
 
 - name: Configure VLAN sub-interfaces on bond0
   community.general.nmcli:

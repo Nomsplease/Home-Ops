@@ -16,6 +16,7 @@ resources:
   - ./cmdarr/ks.yaml
   - ./emby/ks.yaml
   - ./jellyfin/ks.yaml
+  - ./koito/ks.yaml
   - ./maintainerr/ks.yaml
   - ./plex/ks.yaml
   - ./posterizarr/ks.yaml

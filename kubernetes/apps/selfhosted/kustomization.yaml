@@ -27,4 +27,5 @@ resources:
   - ./securo/ks.yaml
   - ./spoolman/ks.yaml
   - ./thelounge/ks.yaml
+  - ./vaultwarden/ks.yaml
   - ./wallos/ks.yaml

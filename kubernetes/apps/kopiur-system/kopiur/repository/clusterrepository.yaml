@@ -27,6 +27,11 @@ spec:
       name: kopiur-repository-internal-secret
       namespace: kopiur-system
       key: KOPIA_PASSWORD
+  moverDefaults:
+    cache:
+      capacity: 10Gi
+      mode: Ephemeral
+      storageClassName: miroir-kopiur-cache
   parameters:
     epoch:
       minDuration: 6h
@@ -66,6 +71,11 @@ spec:
       name: kopiur-repository-kwh-secret
       namespace: kopiur-system
       key: KOPIA_PASSWORD
+  moverDefaults:
+    cache:
+      capacity: 10Gi
+      mode: Ephemeral
+      storageClassName: miroir-kopiur-cache
   parameters:
     epoch:
       minDuration: 6h

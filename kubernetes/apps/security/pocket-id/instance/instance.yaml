@@ -62,8 +62,6 @@ spec:
   route:
     enabled: true
     parentRefs:
-      - name: envoy-external
-        namespace: network
       - name: envoy-internal
         namespace: network
     hostnames: ["id.${SECRET_DOMAIN}"]

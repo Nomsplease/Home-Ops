@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/openclaw/openclaw
-              tag: 2026.11.11@sha256:e95d5738f09fb8b84f3be0d2622325d4cbf8ff6bfbb0ff5b737bb3a6bb969fa6
+              tag: 2026.12.2@sha256:f9b7242693175e4f78ebc2e2a8d531ab774b8e1ec8acdd0859c4c9b166ff90f4
             env:
               TZ: America/New_York
               OPENCLAW_LOG_LEVEL: info
@@ -71,7 +71,7 @@ spec:
             #     and is only trusted from the trustedProxies CIDR above.
             image:
               repository: ghcr.io/openclaw/openclaw
-              tag: 2026.11.11@sha256:e95d5738f09fb8b84f3be0d2622325d4cbf8ff6bfbb0ff5b737bb3a6bb969fa6
+              tag: 2026.12.2@sha256:f9b7242693175e4f78ebc2e2a8d531ab774b8e1ec8acdd0859c4c9b166ff90f4
             command:
               - "sh"
               - "-c"

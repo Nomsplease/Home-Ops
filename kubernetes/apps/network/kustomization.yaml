@@ -17,3 +17,4 @@ resources:
   - ./mikrodash/ks.yaml
   - ./mikrotik-dns/ks.yaml
   - ./netbird/ks.yaml
+  - ./newt/ks.yaml

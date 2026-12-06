@@ -16,5 +16,4 @@ resources:
   - ./envoy-gateway/ks.yaml
   - ./mikrodash/ks.yaml
   - ./mikrotik-dns/ks.yaml
-  - ./netbird/ks.yaml
   - ./newt/ks.yaml

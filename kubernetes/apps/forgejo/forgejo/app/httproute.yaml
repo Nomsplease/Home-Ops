@@ -8,8 +8,6 @@ spec:
   hostnames:
     - git.${SECRET_DOMAIN}
   parentRefs:
-    - name: envoy-external
-      namespace: network
     - name: envoy-internal
       namespace: network
   rules:

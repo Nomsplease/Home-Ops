@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: rhasspy/wyoming-whisper
-              tag: 3.10.0@sha256:d767988552784f59bbd612fbfe493919f04c1d4a5b4c1e1e768a6f86f8daaf9c
+              tag: 3.12.0@sha256:02221f39679d361139c410a092641e0eade7e1f8692925825ffda2053b5453f3
             args: [
               "--device", "cpu",
               "--model", "auto",

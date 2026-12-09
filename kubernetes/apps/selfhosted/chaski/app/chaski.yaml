@@ -5,9 +5,6 @@ targets:
   matrix-finances:
     apprise:
       url: '{{ env "MATRIX_APPRISE_URL_FINANCES" }}'
-  matrix-hermes:
-    apprise:
-      url: '{{ env "MATRIX_APPRISE_URL_HERMES" }}'
   moonbase:
     http:
       url: '{{ env "MOONFIN_WEBHOOK_URL" }}'
@@ -81,11 +78,3 @@ routes:
       {{- if .payload.url }}
       {{ .payload.url }}
       {{- end }}
-  hermes-health:
-    target: matrix-hermes
-    verify:
-      token:
-        header: Authorization
-        secret: '{{ env "CHASKI_WEBHOOK_SECRET" }}'
-    title: "Hermes"
-    message: "{{ .payload.message }}"

@@ -68,7 +68,8 @@ spec:
           app:
             image:
               repository: docker.io/emby/embyserver
-              tag: 4.11.0.24@sha256:dc1c7bec1c086358274f5ec363f26d829593e05d566f75fb74c214d9a6e74202
+              # Pinning latest to avoid updating to Beta releases
+              tag: latest@sha256:b5c1a00316672f54d91fbc96b8e5376d6a06590ddf728fcb7dd59976bbf8bab5
             env:
               TZ: America/New_York
               PUID: "1000"

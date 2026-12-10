@@ -78,5 +78,13 @@ spec:
         existingClaim: "{{ .Release.Name }}-cache"
         globalMounts:
           - path: /config/.venv
+      secrets:
+        type: secret
+        name: homeassistant-secrets
+        defaultMode: 0400
+        globalMounts:
+          - path: /secrets/ssh/outbound
+            subPath: outbound
+            readOnly: true
       tmp:
         type: emptyDir

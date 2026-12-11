@@ -173,6 +173,12 @@
       "allowedVersions": "<9"
     },
     {
+      "description": "Hold CloudNativePG operand image at PostgreSQL 18 until vchord-scratch and timescaledb-oss publish PG19 builds",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
+      "allowedVersions": "<19"
+    },
+    {
       // agones' CRDs fail server-side apply as shipped (invalid schema keys leaked
       // from a vendored corev1 type) — kubernetes/apps/games/agones/app/crds.yaml is
       // a cleaned copy applied directly instead of via Helm. Regenerate it on every

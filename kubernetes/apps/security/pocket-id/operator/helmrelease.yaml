@@ -8,10 +8,12 @@ spec:
   chartRef:
     kind: OCIRepository
     name: pocket-id-operator
+  install:
+    crds: CreateReplace
   interval: 1h
+  upgrade:
+    crds: CreateReplace
   values:
-    instance:
-      enabled: false
     metrics:
       enabled: true
       serviceMonitor:

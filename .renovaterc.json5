@@ -167,6 +167,12 @@
       "allowedVersions": "<45"
     },
     {
+      "description": "Hold Gotenberg at v8 until paperless-ngx supports v9",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["gotenberg/gotenberg"],
+      "allowedVersions": "<9"
+    },
+    {
       // agones' CRDs fail server-side apply as shipped (invalid schema keys leaked
       // from a vendored corev1 type) — kubernetes/apps/games/agones/app/crds.yaml is
       // a cleaned copy applied directly instead of via Helm. Regenerate it on every

@@ -10,25 +10,22 @@ spec:
 apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDUserGroup
 metadata:
-  name: llm-users
-spec:
-  friendlyName: LLM Users
-  allowedOIDCClients:
-    - name: openclaw
----
-apiVersion: pocketid.internal/v1alpha1
-kind: PocketIDUserGroup
-metadata:
   name: media-users
 spec:
   friendlyName: Media Service Users
   allowedOIDCClients:
     - name: prowlarr
+      namespace: media
     - name: radarr
+      namespace: media
     - name: readarr
+      namespace: media
     - name: sonarr
+      namespace: media
     - name: sonarr-kids
+      namespace: media
     - name: watchstate
+      namespace: media
 ---
 apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDUserGroup
@@ -46,12 +43,4 @@ spec:
   friendlyName: Family Calendar Access
   allowedOIDCClients:
     - name: mitra
----
-apiVersion: pocketid.internal/v1alpha1
-kind: PocketIDUserGroup
-metadata:
-  name: mattermost-access
-spec:
-  friendlyName: Mattermost Platform Access
-  allowedOIDCClients:
-    - name: mattermost
+      namespace: selfhosted

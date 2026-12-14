@@ -1,5 +1,3 @@
-age
-cloudflared-bin
 fluxcd
 go-task
 helm
@@ -13,14 +11,11 @@ kubectx
 kustomize
 mise
 moreutils
-sops
 stern
 yq
 kube-ps1
 kubecolor
 minijinja-cli-bin
-talosctl-bin
-talhelper
 viddy-bin
 1password
 1password-cli

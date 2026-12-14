@@ -3,7 +3,6 @@
         "*.json5": "jsonc",
         "./kubernetes/**/*.sops.toml": "plaintext"
     },
-    "sops.defaults.ageKeyFile": "age.key",
     "yaml.schemas": {
         "Kubernetes": "./kubernetes/*.yaml"
     },

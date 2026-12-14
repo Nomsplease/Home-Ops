@@ -72,7 +72,8 @@ spec:
   smtp:
     host: ${SMTP_SERVER}
     port: ${SMTP_PORT}
-    from: PocketID <${SMTP_USERNAME}>
+    from: ${SMTP_USERNAME}
+    user: PocketID
 
   emailNotifications:
     loginCodes: disabled

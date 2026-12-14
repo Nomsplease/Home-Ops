@@ -20,6 +20,9 @@ spec:
               repository: ghcr.io/hargata/lubelogger
               tag: v1.7.5@sha256:cdfd841eea84b652cca5401dc7edfca9f400970ab472025246f92323b2ce36e1
             env:
+              MailConfig__EmailServer: ${SMTP_SERVER}
+              MailConfig__EmailFrom: LubeLogger <${SMTP_USERNAME}>
+              MailConfig__Port: ${SMTP_PORT}
               POSTGRES_CONNECTION:
                 valueFrom:
                   secretKeyRef:

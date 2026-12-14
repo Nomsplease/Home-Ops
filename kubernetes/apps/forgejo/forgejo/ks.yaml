@@ -24,7 +24,7 @@ spec:
     substitute:
       APP: *app
       ANUBIS_TARGET: "http://forgejo-http.forgejo.svc:3000"
-      KOPIUR_CAPACITY: 50Gi
+      KOPIUR_CAPACITY: 75Gi
       APP_NAMESPACE: forgejo
     substituteFrom:
       - name: cluster-secrets

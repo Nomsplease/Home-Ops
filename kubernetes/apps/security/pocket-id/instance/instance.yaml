@@ -70,17 +70,9 @@ spec:
     hostnames: ["id.${SECRET_DOMAIN}"]
 
   smtp:
-    host: smtp.protonmail.ch
-    port: 587
-    tls: starttls
-    skipCertVerify: false
-    from: &from "admin@${SECRET_DOMAIN}"
-    user: *from
-    password:
-      valueFrom:
-        secretKeyRef:
-          name: pocket-id-secret
-          key: smtpToken
+    host: ${SMTP_SERVER}
+    port: ${SMTP_PORT}
+    from: PocketID <${SMTP_USERNAME}>
 
   emailNotifications:
     loginCodes: disabled

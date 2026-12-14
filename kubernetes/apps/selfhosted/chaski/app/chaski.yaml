@@ -5,6 +5,9 @@ targets:
   matrix-finances:
     apprise:
       url: '{{ env "MATRIX_APPRISE_URL_FINANCES" }}'
+  matrix-printing:
+    apprise:
+      url: '{{ env "MATRIX_APPRISE_URL_PRINTING" }}'
   moonbase:
     http:
       url: '{{ env "MOONFIN_WEBHOOK_URL" }}'
@@ -78,3 +81,11 @@ routes:
       {{- if .payload.url }}
       {{ .payload.url }}
       {{- end }}
+  bambuddy:
+    target: matrix-printing
+    verify:
+      token:
+        header: Authorization
+        secret: '{{ env "CHASKI_WEBHOOK_SECRET" }}'
+    title: "{{ .payload.title }}"
+    message: "{{ .payload.message }}"

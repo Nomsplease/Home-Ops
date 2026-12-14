@@ -20,6 +20,8 @@ spec:
               repository: ghcr.io/slskd/slskd
               tag: 0.26.2@sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843
             env:
+              SLSKD_SLSK_USERNAME: "${ADMIN_USERNAME}"
+              SLSKD_SLSK_PASSWORD: "${ADMIN_PASSWORD}"
               SLSKD_SLSK_DIAG_LEVEL: debug
               SLSKD_APP_DIR: /config
               SLSKD_DOWNLOADS_DIR: /media/Downloads/music
@@ -30,9 +32,6 @@ spec:
               SLSKD_SHARE_FILTER: '\.ini$;Thumbs.db$;\.DS_Store$'
               SLSKD_NO_AUTH: true
               TZ: America/New_York
-            envFrom:
-              - secretRef:
-                  name: "{{ .Release.Name }}-secret"
             probes:
               liveness: &probes
                 enabled: true

@@ -24,7 +24,6 @@ spec:
               DOMAIN: "https://{{ .Release.Name }}.${SECRET_DOMAIN}"
               SIGNUPS_ALLOWED: "false"
               WEBSOCKET_ENABLED: "true"
-              ADMIN_TOKEN: "${ADMIN_PASSWORD}"
               SMTP_HOST: ${SMTP_SERVER}
               SMTP_PORT: ${SMTP_PORT}
               SMTP_SECURITY: "off"

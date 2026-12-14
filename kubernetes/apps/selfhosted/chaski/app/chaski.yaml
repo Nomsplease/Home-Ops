@@ -86,6 +86,6 @@ routes:
     verify:
       token:
         header: Authorization
-        secret: '{{ env "CHASKI_WEBHOOK_SECRET" }}'
+        secret: 'Bearer {{ env "CHASKI_WEBHOOK_SECRET" }}'
     title: "{{ .payload.title }}"
     message: "{{ .payload.message }}"

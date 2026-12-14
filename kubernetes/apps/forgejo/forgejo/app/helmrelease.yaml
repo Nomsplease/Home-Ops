@@ -119,7 +119,7 @@ spec:
           ZOMBIE_TASK_TIMEOUT: 60m
         mailer:
           ENABLED: true
-          FROM: Forgejo <admin@${SECRET_DOMAIN}>
+          FROM: Forgejo <${SMTP_USERNAME}>
           PROTOCOL: smtp
           SMTP_ADDR: ${SMTP_SERVER}
           SMTP_PORT: ${SMTP_PORT}

@@ -27,6 +27,7 @@ spec:
               TRUST_PROXY: "true"
               TZ: America/New_York
               AURRAL_PUBLIC_URL: "https://music.${SECRET_DOMAIN}"
+              OIDC_ADMIN_GROUPS: "admins"
               OIDC_ENABLED: "true"
               OIDC_REDIRECT_URI: "https://music.${SECRET_DOMAIN}/sso/callback"
               OIDC_ISSUER:

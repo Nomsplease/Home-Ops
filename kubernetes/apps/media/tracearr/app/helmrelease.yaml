@@ -29,6 +29,10 @@ spec:
                     key: url
               LOG_LEVEL: info
               OIDC_PROVIDER_NAME: "Pocket ID"
+              PGSSLMODE: verify-full
+              PGSSLCERT: /var/run/secrets/postgresql/tls.crt
+              PGSSLKEY: /var/run/secrets/postgresql/tls.key
+              PGSSLROOTCERT: /var/run/secrets/root-ca/ca.crt
               REDIS_URL: redis://dragonfly.databases:6379/2
               TRUST_PROXY: "true"
               TZ: America/New_York

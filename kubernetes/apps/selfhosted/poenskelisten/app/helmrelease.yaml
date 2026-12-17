@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/aunefyren/poenskelisten
-              tag: v2.7.0@sha256:83e5b7d119e4b5364ab9a129bfc7191f6397668cbedb53ef45c3e1071b3f719e
+              tag: v2.8.0@sha256:d0f8349986b0cd7e8c1471634e0e80e2eaf0f5e2e59893eaa058a0aaf5002d4a
             env:
               PUID: "1000"
               PGID: "1000"

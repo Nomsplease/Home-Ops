@@ -19,7 +19,7 @@ env:
   # renovate: datasource=github-releases depName=fluxcd/flux2
   FLUX_VERSION: v2.10.2
   # renovate: datasource=github-releases depName=sigstore/cosign
-  COSIGN_VERSION: v3.1.6
+  COSIGN_VERSION: v3.1.7
 
 jobs:
   push:

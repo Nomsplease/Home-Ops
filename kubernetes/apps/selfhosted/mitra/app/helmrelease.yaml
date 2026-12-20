@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/a11delavar/mitra
-              tag: 0.8.0@sha256:0d2c2a1d4c190a058b960c60986636d9b5dd094747c0db49b911c3be4309b29f
+              tag: 0.9.0@sha256:8420cdb7fdc9ff07e4b1602cb317b8976611806b607fd63d242311e95e94fd65
             env:
               TZ: America/New_York
               MITRA_PORT: &port 3000

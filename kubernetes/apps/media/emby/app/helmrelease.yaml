@@ -25,7 +25,7 @@ spec:
               # renovate: datasource=github-releases depName=fscorrupt/posterizarr
               POSTERIZARR_VERSION: "4.0.11"
               # renovate: datasource=github-releases depName=Moonfin-Client/Plugin
-              MOONFIN_VERSION: "3.1.1"
+              MOONFIN_VERSION: "3.2.0"
             command:
               - sh
               - -ec

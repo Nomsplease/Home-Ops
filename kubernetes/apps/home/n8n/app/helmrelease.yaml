@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/n8n-io/n8n
-              tag: 3.7.1@sha256:79fc8a8535736dcfec4435737a6ff263282f2ebae19cd9cf53505fff2dd439f6
+              tag: 3.7.4@sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c
             env:
               DB_TYPE: postgresdb
               DB_POSTGRESDB_HOST: pooler-rw.databases.svc

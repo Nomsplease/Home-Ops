@@ -7,12 +7,9 @@ metadata:
   namespace: media
 spec:
   components:
-    - ../../../../components/oidc/envoy
     - ../../../../components/kopiur/backup
     - ../../../../components/zeroscaler
   dependsOn:
-    - name: pocket-id
-      namespace: security
     - name: kopiur
       namespace: kopiur-system
   interval: 30m
@@ -21,7 +18,6 @@ spec:
     substitute:
       APP: readarr
       APP_ICON_URL: "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/readarr.svg"
-      OIDC_APP_NAME: Book Requests (Readarr)
       KOPIUR_CAPACITY: 5Gi
     substituteFrom:
       - name: cluster-secrets

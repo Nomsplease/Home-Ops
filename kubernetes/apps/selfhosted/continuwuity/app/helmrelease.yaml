@@ -30,22 +30,22 @@ spec:
               CONTINUWUITY_TRUSTED_SERVERS: '["matrix.org"]'
               CONTINUWUITY_WELL_KNOWN__CLIENT: https://matrix.${SECRET_DOMAIN}
               CONTINUWUITY_WELL_KNOWN__SERVER: matrix.${SECRET_DOMAIN}:443
-              CONTINUWUITY_OAUTH__OIDC__PROVIDER_NAME: Pocket ID
-              CONTINUWUITY_OAUTH__OIDC__DISCOVERY_URL:
-                valueFrom:
-                  secretKeyRef:
-                    name: continuwuity-oidc-credentials
-                    key: OIDC_ISSUER_URL
-              CONTINUWUITY_OAUTH__OIDC__CLIENT_ID:
-                valueFrom:
-                  secretKeyRef:
-                    name: continuwuity-oidc-credentials
-                    key: OIDC_CLIENT_ID
-              CONTINUWUITY_OAUTH__OIDC__CLIENT_SECRET:
-                valueFrom:
-                  secretKeyRef:
-                    name: continuwuity-oidc-credentials
-                    key: OIDC_CLIENT_SECRET
+              # CONTINUWUITY_OAUTH__OIDC__PROVIDER_NAME: Pocket ID
+              # CONTINUWUITY_OAUTH__OIDC__DISCOVERY_URL:
+              #   valueFrom:
+              #     secretKeyRef:
+              #       name: continuwuity-oidc-credentials
+              #       key: OIDC_ISSUER_URL
+              # CONTINUWUITY_OAUTH__OIDC__CLIENT_ID:
+              #   valueFrom:
+              #     secretKeyRef:
+              #       name: continuwuity-oidc-credentials
+              #       key: OIDC_CLIENT_ID
+              # CONTINUWUITY_OAUTH__OIDC__CLIENT_SECRET:
+              #   valueFrom:
+              #     secretKeyRef:
+              #       name: continuwuity-oidc-credentials
+              #       key: OIDC_CLIENT_SECRET
             probes:
               liveness:
                 enabled: true

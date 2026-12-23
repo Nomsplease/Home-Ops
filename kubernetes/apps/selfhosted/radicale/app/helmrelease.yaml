@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kozea/radicale
-              tag: stable@sha256:93f3677e53cab716562b33fa377457ffc994f684ef7df3764ec391bc51b42797
+              tag: stable@sha256:4a257f79ff001850d3b1e94943fc303ef22f24807e2f583289c803ca24c29cff
             env:
               TZ: America/New_York
             probes:

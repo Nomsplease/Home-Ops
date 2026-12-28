@@ -17,7 +17,7 @@ spec:
           serviceAccountName: rtlamr2mqtt-restart
           containers:
             - name: kubectl
-              # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
+              # renovate: datasource=github-releases depName=kubernetes/kubernetes
               image: registry.k8s.io/kubectl:v1.37.4
               args:
                 - rollout

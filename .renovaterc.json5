@@ -146,6 +146,12 @@
       "minimumGroupSize": 5
     },
     {
+      "description": "Hold rtlamr2mqtt restart cronjob's kubectl at Kubernetes v1.37.x",
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["kubernetes/kubernetes"],
+      "allowedVersions": "<1.38.0"
+    },
+    {
       "description": "Rook-Ceph Group",
       "groupName": "rook-ceph",
       "matchDatasources": ["docker"],

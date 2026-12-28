@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: ghcr.io/secops-7/mikrodash
-              tag: 0.9.4@sha256:f317e0298794627e63827e767482a81c1f38fd211ec5356afea44edf8deb7752
+              tag: 0.9.6@sha256:a330f50aa055662b94b1799a24db591128037f4c6aa0c89f672e9e97b9f6d8eb
             probes:
               liveness:
                 enabled: true

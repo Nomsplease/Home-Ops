@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: guacamole/guacd
-              tag: latest@sha256:f0eca149b5dc540d52882238f5561b1629b172951a6af484da4854fb10907efb
+              tag: latest@sha256:53d2424ead33321fde491ef2a6831e8860820119f05536d0b75daf2c4289d9fd
             probes:
               liveness: &probes
                 enabled: true

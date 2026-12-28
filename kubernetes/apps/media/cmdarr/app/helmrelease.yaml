@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/devianteng/cmdarr
-              tag: v0.4.3@sha256:c8de7f76a118fb1d8ccbb3668e5c2c3ad898fa747f3af9324871aa0214b03217
+              tag: v0.4.3@sha256:35d9c7a2168d8811af7bc85d26cf31bee8fa998153a3363aa959b74b575c56f2
             env:
               DEFAULT_SCHEDULE_CRON: 0 3 * * *
               PUID: 1000

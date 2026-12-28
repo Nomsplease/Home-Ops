@@ -13,7 +13,7 @@ spec:
     podAntiAffinityType: required
     topologyKey: kubernetes.io/hostname
 
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:4c7059a6c3e560e40347075e8a929c6a62aa3ca87daa0b7d53129f90212de6d5
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:2c01920338218c98ca3187ab7a7af35e2398dce8cfda934c37defffbb602843c
 
   certificates:
     serverTLSSecret: postgres-server-cert
@@ -73,19 +73,8 @@ spec:
       max_locks_per_transaction: "128"
       max_connections: "10000"
 
-    extensions:
-      - name: postgis
-        ld_library_path:
-          - system
-        image:
-          reference: ghcr.io/cloudnative-pg/postgis-extension-testing:3.7.1-18-trixie@sha256:942c7612a5b5598fdbaa13f68235a88122a2009994164a79c1cf8a135bcc3eab
-      - name: vchord
-        image:
-          reference: ghcr.io/tensorchord/vchord-scratch:pg18-v1.1.1@sha256:bdea43bed2a414e21bbf71767bf6f0739747ac480b267b51772dc214ac28dcb3
-        dynamic_library_path:
-          - /usr/lib/postgresql/18/lib/
-        extension_control_path:
-          - /usr/share/postgresql/18/
-      - name: timescaledb
-        image:
-          reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-18-trixie@sha256:cb20e638722afedb07fe27efe38bf98ddceb2a6a2ef06bb9d4942b69296b6935
+    postgresql:
+      pg_hba:
+        - hostssl all all all cert clientcert=verify-full map=pooler-map
+        - host all all all scram-sha-256
+    shared_preload_libraries_dummy: []

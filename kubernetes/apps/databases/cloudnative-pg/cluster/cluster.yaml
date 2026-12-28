@@ -73,8 +73,19 @@ spec:
       max_locks_per_transaction: "128"
       max_connections: "10000"
 
-    postgresql:
-      pg_hba:
-        - hostssl all all all cert clientcert=verify-full map=pooler-map
-        - host all all all scram-sha-256
-    shared_preload_libraries_dummy: []
+    extensions:
+      - name: postgis
+        ld_library_path:
+          - system
+        image:
+          reference: ghcr.io/cloudnative-pg/postgis-extension-testing:3.7.1-18-trixie@sha256:942c7612a5b5598fdbaa13f68235a88122a2009994164a79c1cf8a135bcc3eab
+      - name: vchord
+        image:
+          reference: ghcr.io/tensorchord/vchord-scratch:pg18-v1.1.1@sha256:bdea43bed2a414e21bbf71767bf6f0739747ac480b267b51772dc214ac28dcb3
+        dynamic_library_path:
+          - /usr/lib/postgresql/18/lib/
+        extension_control_path:
+          - /usr/share/postgresql/18/
+      - name: timescaledb
+        image:
+          reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-18-trixie@sha256:f5ec91a7cb490ec61cb8a5bdd6eb48ce2c9fcc4bafba4490e2f4c675419c6bb3

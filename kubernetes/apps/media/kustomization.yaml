@@ -13,7 +13,6 @@ resources:
   - ./audiobookshelf/ks.yaml
   - ./aurral/ks.yaml
   - ./autobrr/ks.yaml
-  - ./cmdarr/ks.yaml
   - ./emby/ks.yaml
   - ./jellyfin/ks.yaml
   - ./koito/ks.yaml

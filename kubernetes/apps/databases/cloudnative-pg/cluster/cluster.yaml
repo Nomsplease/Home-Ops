@@ -88,4 +88,4 @@ spec:
           - /usr/share/postgresql/18/
       - name: timescaledb
         image:
-          reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-18-trixie@sha256:f5ec91a7cb490ec61cb8a5bdd6eb48ce2c9fcc4bafba4490e2f4c675419c6bb3
+          reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-18-trixie@sha256:005aca00c18cf4bf36ee61c377f987f07af2b7b64eb78995e4fcb6122c1fe436

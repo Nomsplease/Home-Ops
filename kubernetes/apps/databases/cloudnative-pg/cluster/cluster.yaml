@@ -78,7 +78,7 @@ spec:
         ld_library_path:
           - system
         image:
-          reference: ghcr.io/cloudnative-pg/postgis-extension-testing:3.7.1-18-trixie@sha256:942c7612a5b5598fdbaa13f68235a88122a2009994164a79c1cf8a135bcc3eab
+          reference: ghcr.io/cloudnative-pg/postgis-extension-testing:3.7.1-18-trixie@sha256:4b491839a14715edc27c791cd6bcf67d575cb1a4570b9affccaa88e47198e082
       - name: vchord
         image:
           reference: ghcr.io/tensorchord/vchord-scratch:pg18-v1.1.1@sha256:bdea43bed2a414e21bbf71767bf6f0739747ac480b267b51772dc214ac28dcb3

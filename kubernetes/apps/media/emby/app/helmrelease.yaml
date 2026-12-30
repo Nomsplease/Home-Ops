@@ -21,7 +21,7 @@ spec:
               tag: 3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
             env:
               # renovate: datasource=github-releases depName=Tracearr/Media-Server-SSE
-              SSE_VERSION: v0.6.1
+              SSE_VERSION: v0.7.0
               # renovate: datasource=github-releases depName=fscorrupt/posterizarr
               POSTERIZARR_VERSION: "4.0.13"
               # renovate: datasource=github-releases depName=Moonfin-Client/Plugin

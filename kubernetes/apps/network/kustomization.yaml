@@ -10,6 +10,7 @@ resources:
   # Pre Flux-Kustomizations
   - ./namespace.yaml
   # Flux-Kustomizations
+  - ./arcane/ks.yaml
   - ./certificates/ks.yaml
   - ./cloudflare-ddns/ks.yaml
   - ./cloudflare-dns/ks.yaml

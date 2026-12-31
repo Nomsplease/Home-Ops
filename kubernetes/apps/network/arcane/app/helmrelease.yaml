@@ -1,0 +1,79 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: arcane
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: arcane
+  values:
+    controllers:
+      arcane:
+        forceRename: arcane
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            image:
+              repository: ghcr.io/getarcaneapp/manager
+              tag: v1.19.4@sha256:df4345bcd39a1b442082568f96e0a8d8f1c31061d455acd0bbc6b3f8f385e9c6
+            env:
+              ARCANE_APP_URL: "https://arcane.${SECRET_DOMAIN}"
+              ARCANE_PROJECTS_DIRECTORY: /app/data/projects
+              PUID: "1000"
+              PGID: "1000"
+            envFrom:
+              - secretRef:
+                  name: arcane-secret
+            probes:
+              liveness:
+                enabled: true
+              readiness:
+                enabled: true
+              startup:
+                enabled: true
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 512Mi
+
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: "OnRootMismatch"
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+
+    persistence:
+      data:
+        existingClaim: "{{ .Release.Name }}"
+        advancedMounts:
+          arcane:
+            app:
+              - path: /app/data
+
+    route:
+      app:
+        hostnames:
+          - "{{ .Release.Name }}.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: arcane
+                port: http
+
+    service:
+      arcane:
+        controller: arcane
+        forceRename: arcane
+        ports:
+          http:
+            port: 3552

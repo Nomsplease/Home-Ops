@@ -23,11 +23,11 @@ spec:
             env:
               ARCANE_APP_URL: "https://arcane.${SECRET_DOMAIN}"
               ARCANE_PROJECTS_DIRECTORY: /app/data/projects
-            ENCRYPTION_KEY:
-              valueFrom:
-                secretKeyRef:
-                  name: arcane-secret
-                  key: ARCANE_ENCRYPTION_KEY
+              ENCRYPTION_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: arcane-secret
+                    key: ARCANE_ENCRYPTION_KEY
               PUID: "1000"
               PGID: "1000"
             envFrom:

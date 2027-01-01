@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: ghcr.io/getarcaneapp/manager
-              tag: v1.19.4@sha256:df4345bcd39a1b442082568f96e0a8d8f1c31061d455acd0bbc6b3f8f385e9c6
+              tag: v1.20.0@sha256:b6bb5ef71f8c775e7d465ac03f2ae295d349e3b6ac2c742d7a21ab27f3247a08
             env:
               ARCANE_APP_URL: "https://arcane.${SECRET_DOMAIN}"
               ARCANE_PROJECTS_DIRECTORY: /app/data/projects
